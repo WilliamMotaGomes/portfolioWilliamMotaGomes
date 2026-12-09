@@ -17,9 +17,9 @@ export interface LienReseau {
 }
 
 export interface PresentationGenerale {
-  valeurs: string;
-  projet: string;
-  qualitesHumaines: string;
-  centresInteret: string;
+  valeurs: string[];
+  projet: string[];
+  qualitesHumaines: string[];
+  centresInteret: string[];
   langues?: string[];
 }

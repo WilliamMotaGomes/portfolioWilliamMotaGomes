@@ -28,7 +28,7 @@ import { PortfolioService } from '../../core/services/portfolio.service';
       <form (submit)="envoyer($event)">
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
         <label>Nom <input name="name" required /></label>
-        <label>Email <input name="email" type="email" required /></label>
+        <label>E-mail <input name="email" type="email" required /></label>
         <label>Message <textarea name="message" required></textarea></label>
         <button class="btn" type="submit" [disabled]="envoi()">
           {{ envoi() ? 'Envoi en cours…' : 'Envoyer le message' }}

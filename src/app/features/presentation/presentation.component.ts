@@ -23,10 +23,10 @@ import { PortfolioService } from '../../core/services/portfolio.service';
       </aside>
 
       <article>
-        <section><h2>Mes valeurs</h2><p>{{ pres.valeurs }}</p></section>
-        <section><h2>Mon projet</h2><p>{{ pres.projet }}</p></section>
-        <section><h2>Mes qualités humaines</h2><p>{{ pres.qualitesHumaines }}</p></section>
-        <section><h2>Mes centres d’intérêt</h2><p>{{ pres.centresInteret }}</p></section>
+        <section><h2>Mes valeurs</h2>@for (t of pres.valeurs; track $index) { <p>{{ t }}</p> }</section>
+        <section><h2>Mon projet</h2>@for (t of pres.projet; track $index) { <p>{{ t }}</p> }</section>
+        <section><h2>Mes qualités humaines</h2>@for (t of pres.qualitesHumaines; track $index) { <p>{{ t }}</p> }</section>
+        <section><h2>Mes centres d’intérêt</h2>@for (t of pres.centresInteret; track $index) { <p>{{ t }}</p> }</section>
       </article>
     </div>
   `,

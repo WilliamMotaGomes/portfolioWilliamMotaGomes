@@ -49,7 +49,7 @@ import { PortfolioService } from '../../../core/services/portfolio.service';
           <a class="card comp-card" [routerLink]="['/competences', c.slug]">
             <span class="badge badge--{{ niveauClass(c.niveau) }}">{{ niveauLabel(c.niveau) }}</span>
             <h3>{{ c.nom }}</h3>
-            <p>{{ c.definition }}</p>
+            <p>{{ c.definition[0] }}</p>
           </a>
         }
       </div>
@@ -62,7 +62,7 @@ import { PortfolioService } from '../../../core/services/portfolio.service';
           <a class="card comp-card" [routerLink]="['/competences', c.slug]">
             <span class="badge badge--{{ niveauClass(c.niveau) }}">{{ niveauLabel(c.niveau) }}</span>
             <h3>{{ c.nom }}</h3>
-            <p>{{ c.definition }}</p>
+            <p>{{ c.definition[0] }}</p>
           </a>
         }
       </div>

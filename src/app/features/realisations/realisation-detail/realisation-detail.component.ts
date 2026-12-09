@@ -16,7 +16,7 @@ import { PortfolioService } from '../../../core/services/portfolio.service';
       }
 
       <article>
-        <section><h2>Présentation</h2><p>{{ r.presentation }}</p></section>
+        <section><h2>Présentation</h2>@for (t of r.presentation; track $index) { <p>{{ t }}</p> }</section>
 
         <section>
           <h2>Objectifs, contexte, enjeu, risques</h2>
@@ -28,13 +28,20 @@ import { PortfolioService } from '../../../core/services/portfolio.service';
 
         <section>
           <h2>Les étapes</h2>
-          <ol>@for (e of r.etapes; track e) { <li>{{ e }}</li> }</ol>
+          <ol class="etapes">
+            @for (e of r.etapes; track e.titre) {
+              <li>
+                <h3>{{ e.titre }}</h3>
+                @for (t of e.detail; track $index) { <p>{{ t }}</p> }
+              </li>
+            }
+          </ol>
         </section>
 
-        <section><h2>Les acteurs</h2><p>{{ r.acteurs }}</p></section>
-        <section><h2>Les résultats</h2><p>{{ r.resultats }}</p></section>
-        <section><h2>Les lendemains</h2><p>{{ r.lendemains }}</p></section>
-        <section><h2>Mon regard critique</h2><p>{{ r.regardCritique }}</p></section>
+        <section><h2>Les acteurs</h2>@for (t of r.acteurs; track $index) { <p>{{ t }}</p> }</section>
+        <section><h2>Les résultats</h2>@for (t of r.resultats; track $index) { <p>{{ t }}</p> }</section>
+        <section><h2>Les lendemains</h2>@for (t of r.lendemains; track $index) { <p>{{ t }}</p> }</section>
+        <section><h2>Mon regard critique</h2>@for (t of r.regardCritique; track $index) { <p>{{ t }}</p> }</section>
 
         @if (r.technologies.length) {
           <section>

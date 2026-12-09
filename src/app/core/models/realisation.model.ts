@@ -7,13 +7,13 @@ export interface Realisation {
   technologies: string[];
   liens: LienRealisation[];
 
-  presentation: string;
+  presentation: string[];
   cadre: CadreProjet;
-  etapes: string[];
-  acteurs: string;
-  resultats: string;
-  lendemains: string;
-  regardCritique: string;
+  etapes: Etape[];
+  acteurs: string[];
+  resultats: string[];
+  lendemains: string[];
+  regardCritique: string[];
 
   competenceIds: string[];
 }
@@ -23,6 +23,12 @@ export interface CadreProjet {
   contexte: string;
   enjeu: string;
   risques: string;
+}
+
+/** Étape développée : ce qui a été fait, comment, et les choix ou difficultés rencontrés. */
+export interface Etape {
+  titre: string;
+  detail: string[];
 }
 
 export interface LienRealisation {

@@ -32,6 +32,10 @@ export class PortfolioService {
     return this.realisations.find(r => r.id === id);
   }
 
+  competenceById(id: string): Competence | undefined {
+    return this.competences.find(c => c.id === id);
+  }
+
   competencesParDomaine(domaine: DomaineCompetence): Competence[] {
     return this.competences
       .filter(c => c.domaine === domaine)

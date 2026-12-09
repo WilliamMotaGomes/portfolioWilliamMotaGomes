@@ -12,9 +12,13 @@ export interface ExperienceEntreprise extends ExperienceBase {
   type: 'entreprise';
   poste: string;
   societe: string;
+  /** Une ligne de résumé, visible sans déplier (1er niveau de lecture). */
+  resume: string;
+  contexte: string;
   responsabilite?: string;
   statut?: string;
-  missions: string;
+  missions: string[];
+  apports: string;
   realisationIds: string[];
   competenceIds: string[];
 }
@@ -25,6 +29,7 @@ export interface ExperienceFormation extends ExperienceBase {
   etablissement: string;
   urlEtablissement?: string;
   presentation?: string;
+  competenceIds?: string[];
 }
 
 export interface ExperienceCertification extends ExperienceBase {

@@ -15,14 +15,16 @@ import { PortfolioService } from '../../../core/services/portfolio.service';
       <article>
         <section>
           <h2>Ma définition</h2>
-          <p>{{ c.definition }}</p>
+          @for (t of c.definition; track $index) { <p>{{ t }}</p> }
         </section>
 
         <section>
           <h2>Mes éléments de preuve</h2>
           @for (preuve of c.preuves; track $index) {
             <div class="anecdote">
-              <p>{{ preuve.recit }}</p>
+              <h3>{{ preuve.titre }}</h3>
+              <p><strong>Contexte :</strong> {{ preuve.contexte }}</p>
+              <p><strong>Ce que j’ai fait :</strong> {{ preuve.action }}</p>
               <p><strong>Résultat :</strong> {{ preuve.resultat }}</p>
               <p><strong>Valeur ajoutée :</strong> {{ preuve.valeurAjoutee }}</p>
               @if (preuve.realisationId && p.realisationById(preuve.realisationId); as r) {
@@ -36,17 +38,20 @@ import { PortfolioService } from '../../../core/services/portfolio.service';
           <h2>Mon autocritique</h2>
           <p><strong>Maîtrise :</strong> {{ c.autocritique.maitrise }}</p>
           <p><strong>Importance :</strong> {{ c.autocritique.importance }}</p>
-          @if (c.autocritique.vitesseAcquisition) {
-            <p><strong>Acquisition :</strong> {{ c.autocritique.vitesseAcquisition }}</p>
-          }
+          <p><strong>Vitesse d’acquisition :</strong> {{ c.autocritique.vitesseAcquisition }}</p>
           <p><strong>Recul :</strong> {{ c.autocritique.recul }}</p>
         </section>
 
         <section>
           <h2>Mon évolution</h2>
-          <p>{{ c.evolution.niveauVise }}</p>
+          <p><strong>Niveau visé :</strong> {{ c.evolution.niveauVise }}</p>
           @if (c.evolution.formations.length) {
-            <ul>@for (f of c.evolution.formations; track f) { <li>{{ f }}</li> }</ul>
+            <h3>Formations envisagées</h3>
+            <ul class="formations">
+              @for (f of c.evolution.formations; track f.intitule) {
+                <li><span class="formation-echeance">{{ f.echeance }}</span><strong>{{ f.intitule }}</strong> — {{ f.pourquoi }}</li>
+              }
+            </ul>
           }
         </section>
       </article>
