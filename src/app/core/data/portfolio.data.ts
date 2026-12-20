@@ -345,7 +345,7 @@ export const COMPETENCES: Competence[] = [
       source: "Autorité des marchés financiers",
       url: "https://www.amf-france.org/en/news-publications/news/amf-reminds-investment-firms-rules-identifying-retail-investors-when-reporting-transactions",
       analyse: [
-        "Lors d'une campagne de contrôle de la qualité des données déclarées au titre de l'article 26 du règlement MiFIR, l'AMF a relevé des erreurs récurrentes dans l'identification des investisseurs particuliers : codes d'identification, noms et dates de naissance. Elle annonce des demandes de correction aux déclarants les plus concernés et attend d'eux qu'ils renforcent leurs propres contrôles.",
+        "Lors d'une campagne de contrôle de la qualité des données déclarées au titre de l'article 26 du règlement MiFIR, l'AMF a relevé des erreurs récurrentes dans l'identification des investisseurs particuliers : codes d'identification, noms et dates de naissance. Elle annonce l'envoi de demandes de correction aux déclarants les plus concernés et attend d'eux qu'ils renforcent leurs propres contrôles.",
         "Pour un développeur qui travaille sur des données financières, la qualité d'une donnée n'est donc pas un sujet de confort mais une obligation réglementaire. Cela conforte le réflexe que je décris dans mon autocritique : ne jamais considérer qu'une requête qui s'exécute sans erreur produit un résultat juste, et contrôler la complétude et la cohérence des données avant de les transmettre.",
       ],
     },
@@ -838,7 +838,7 @@ public SaleResponse create(CreateSaleRequest request) {
       {
         titre: "Résultat des tests : rapport de couverture JaCoCo",
         imageUrl: "assets/img/preuves/shopwise-couverture.png",
-        legende: "Rapport généré par le build : 90 % des instructions et 83 % des branches couvertes. Le seul paquet à 0 % est le chargeur de données de démonstration, volontairement exclu de l'effort de test.",
+        legende: "Rapport généré par le build : 90 % des instructions et 83 % des branches couvertes. Le seul paquet à 0 % est le chargeur de données de démonstration, qui ne sert pas en production.",
       },
     ],
     acteurs: [
