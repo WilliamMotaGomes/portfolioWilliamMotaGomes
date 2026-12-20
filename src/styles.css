@@ -332,3 +332,19 @@ main > * { animation: fadeUp .45s ease both; }
   border: 1px solid currentColor; border-radius: 999px; opacity: .8;
 }
 .evenement .chips + .eyebrow { margin-top: 1.1rem; }
+
+/* =============== Actualité, arbitrages, preuves techniques =============== */
+.actualite, .arbitrage, .preuve {
+  border: 1px solid var(--line); border-radius: 12px;
+  padding: 1rem 1.2rem; margin: 0 0 1rem; background: rgba(255,255,255,.02);
+}
+.actualite-meta, .preuve-avertissement {
+  font-family: 'JetBrains Mono', monospace; font-size: .78rem; opacity: .75; margin: 0 0 .3rem;
+}
+.actualite h3, .arbitrage h3, .preuve h3 { margin-top: 0; }
+.preuve pre {
+  overflow-x: auto; padding: 1rem; border-radius: 8px; background: #0b0d14;
+  border: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: .8rem; line-height: 1.5;
+}
+.preuve img { max-width: 100%; border-radius: 8px; background: #fff; }
+.preuve figcaption { font-size: .9rem; opacity: .85; margin-top: .5rem; }

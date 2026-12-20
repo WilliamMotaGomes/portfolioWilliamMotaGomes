@@ -37,6 +37,29 @@ import { PortfolioService } from '../../../core/services/portfolio.service';
             }
           </ol>
         </section>
+        <section>
+          <h2>Arbitrages techniques</h2>
+          @for (a of r.arbitrages; track a.question) {
+            <div class="arbitrage">
+              <h3>{{ a.question }}</h3>
+              <p><strong>Options envisagées :</strong> {{ a.options }}</p>
+              <p><strong>Choix et raisons :</strong> {{ a.choix }}</p>
+              <p><strong>Risques et parade :</strong> {{ a.risques }}</p>
+            </div>
+          }
+        </section>
+        <section>
+          <h2>Preuves techniques</h2>
+          @for (pt of r.preuvesTechniques; track pt.titre) {
+            <figure class="preuve">
+              <h3>{{ pt.titre }}</h3>
+              @if (pt.reconstitution) { <p class="preuve-avertissement">Reconstitution anonymisée : le code d’origine est confidentiel.</p> }
+              @if (pt.code) { <pre><code [attr.data-langage]="pt.langage">{{ pt.code }}</code></pre> }
+              @if (pt.imageUrl) { <img [src]="pt.imageUrl" [alt]="pt.titre" /> }
+              <figcaption>{{ pt.legende }}</figcaption>
+            </figure>
+          }
+        </section>
 
         <section><h2>Les acteurs</h2>@for (t of r.acteurs; track $index) { <p>{{ t }}</p> }</section>
         <section><h2>Les résultats</h2>@for (t of r.resultats; track $index) { <p>{{ t }}</p> }</section>

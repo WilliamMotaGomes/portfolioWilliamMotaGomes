@@ -66,6 +66,9 @@ import { Experience } from '../../core/models/experience.model';
               </details>
             }
             @case ('formation') {
+              @if (e.urlEtablissement) {
+                <ul class="chips"><li><a class="chip" [href]="e.urlEtablissement" target="_blank" rel="noopener">Site de l’établissement : {{ e.etablissement }} ↗</a></li></ul>
+              }
               <details>
                 <summary>Lire le détail</summary>
                 @if (e.presentation) { <p>{{ e.presentation }}</p> }
@@ -78,9 +81,6 @@ import { Experience } from '../../core/models/experience.model';
                       }
                     }
                   </ul>
-                }
-                @if (e.urlEtablissement) {
-                  <ul class="chips"><li><a class="chip" [href]="e.urlEtablissement" target="_blank" rel="noopener">Site de l’établissement ↗</a></li></ul>
                 }
               </details>
             }

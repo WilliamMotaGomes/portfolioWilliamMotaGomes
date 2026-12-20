@@ -17,6 +17,15 @@ import { PortfolioService } from '../../../core/services/portfolio.service';
           <h2>Ma définition</h2>
           @for (t of c.definition; track $index) { <p>{{ t }}</p> }
         </section>
+        <section>
+          <h2>Actualité de la compétence</h2>
+          <div class="actualite">
+            <p class="actualite-meta"><time>{{ c.actualite.date }}</time> · {{ c.actualite.source }}</p>
+            <h3>{{ c.actualite.titre }}</h3>
+            @for (t of c.actualite.analyse; track $index) { <p>{{ t }}</p> }
+            <a class="chip" [href]="c.actualite.url" target="_blank" rel="noopener">Lire la source ↗</a>
+          </div>
+        </section>
 
         <section>
           <h2>Mes éléments de preuve</h2>
@@ -53,6 +62,9 @@ import { PortfolioService } from '../../../core/services/portfolio.service';
               }
             </ul>
           }
+          <p><strong>Mise en pratique :</strong> {{ c.evolution.miseEnPratique }}</p>
+          <p><strong>Responsabilités visées :</strong> {{ c.evolution.responsabilites }}</p>
+          <p><strong>Mesure de ma progression :</strong> {{ c.evolution.mesure }}</p>
         </section>
       </article>
 
